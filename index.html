@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baptiste Avot — Bioinformatician / Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #09090f;
+      --bg-card:   #111118;
+      --bg-hover:  #1a1a28;
+      --border:    #252535;
+      --accent:    #7c6af7;
+      --accent2:   #5eead4;
+      --text:      #e2e2ef;
+      --muted:     #8888a8;
+      --heading:   #f4f4ff;
+      --radius:    10px;
+      --max-w:     780px;
+      --nav-h:     64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent2); }
+
+    /* ── Nav ──────────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-h);
+      background: rgba(9,9,15,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 6vw, 80px);
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: .9rem;
+      color: var(--heading);
+      letter-spacing: .02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Layout helpers ───────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 6vw, 40px);
+    }
+
+    section {
+      padding: 100px 0 80px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      color: var(--accent);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+
+    h1, h2, h3 { color: var(--heading); font-weight: 700; }
+
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 2.5rem;
+      line-height: 1.25;
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    #about {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,106,247,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #about::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(94,234,212,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(124,106,247,.1);
+      border: 1px solid rgba(124,106,247,.25);
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .35rem .8rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(.7); }
+    }
+
+    h1.hero-name {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: .5rem;
+    }
+
+    h1.hero-name .accent { color: var(--accent); }
+
+    .hero-role {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-bio mark {
+      background: rgba(124,106,247,.15);
+      color: var(--accent2);
+      border-radius: 3px;
+      padding: 0 .2em;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1.4rem;
+      border-radius: var(--radius);
+      font-size: .9rem;
+      font-weight: 600;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #6a59e0;
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(124,106,247,.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* ── Divider ──────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 auto;
+      max-width: var(--max-w);
+      padding: 0 clamp(20px, 6vw, 40px);
+    }
+
+    /* ── Timeline ─────────────────────────────────── */
+    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .2s, background .2s;
+    }
+
+    .timeline-item:hover {
+      border-color: rgba(124,106,247,.4);
+      background: var(--bg-hover);
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--muted);
+      padding-top: .2rem;
+      line-height: 1.5;
+    }
+
+    .timeline-date .year {
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    .timeline-body h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+
+    .timeline-org {
+      font-size: .875rem;
+      color: var(--accent);
+      margin-bottom: .6rem;
+      font-weight: 500;
+    }
+
+    .timeline-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .timeline-desc ul {
+      margin-left: 1.1rem;
+      margin-top: .3rem;
+    }
+
+    .timeline-desc li { margin-bottom: .25rem; }
+
+    /* Sub-heading within CV section */
+    .cv-subheading {
+      font-size: .75rem;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 2.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .cv-subheading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 2.5rem;
+    }
+
+    .skill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--accent2);
+      background: rgba(94,234,212,.07);
+      border: 1px solid rgba(94,234,212,.2);
+      padding: .3rem .75rem;
+      border-radius: 999px;
+    }
+
+    /* ── Conferences ──────────────────────────────── */
+    .conf-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .conf-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .2s, background .2s;
+    }
+
+    .conf-item:hover {
+      border-color: rgba(124,106,247,.4);
+      background: var(--bg-hover);
+    }
+
+    .conf-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: .55rem;
+    }
+
+    .conf-title {
+      font-weight: 600;
+      font-size: .95rem;
+      color: var(--heading);
+    }
+
+    .conf-loc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent2);
+      margin-bottom: .2rem;
+    }
+
+    .conf-desc {
+      font-size: .875rem;
+      color: var(--muted);
+    }
+
+    /* ── Contact ──────────────────────────────────── */
+    #contact .contact-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      transition: all .2s;
+    }
+
+    .contact-link:hover {
+      border-color: rgba(124,106,247,.4);
+      background: var(--bg-hover);
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .contact-link .icon {
+      width: 38px; height: 38px;
+      background: rgba(124,106,247,.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-link .icon svg { width: 18px; height: 18px; fill: var(--accent); }
+
+    .contact-link .link-label {
+      font-size: .75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .contact-link .link-value {
+      font-size: .95rem;
+      font-weight: 500;
+    }
+
+    /* Languages strip */
+    .lang-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 2rem;
+    }
+
+    .lang-tag {
+      font-size: .8rem;
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .lang-tag.native {
+      border-color: rgba(124,106,247,.35);
+      color: var(--accent);
+      background: rgba(124,106,247,.07);
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-size: .8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 600px) {
+      .timeline-item { grid-template-columns: 1fr; gap: .5rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────── -->
+<nav>
+  <div class="nav-logo"><span>//</span> Baptiste Avot</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">CV</a></li>
+    <li><a href="#conferences">Talks</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero / About ───────────────────────────────── -->
+<section id="about">
+  <div class="container hero-content">
+    <div class="hero-tag">Bioinformatician · Data Analyst</div>
+    <h1 class="hero-name">Baptiste<br /><span class="accent">Avot</span></h1>
+    <p class="hero-role">Bioinformatician / Data Analyst · Imperial College London</p>
+    <p class="hero-bio">
+      Bioinformatician and data analyst with a background in
+      <mark>pure mathematics</mark>, specialising in the computational analysis of
+      <mark>NGS data</mark> — from metagenomics and antimicrobial resistance to
+      single-cell transcriptomics and chromatin accessibility.
+      Currently at the <mark>UK Dementia Research Institute</mark> at Imperial College London,
+      leading projects on the effect of <mark>TREM2</mark> and <mark>ABCA7</mark> genetic
+      variants on glial regulation and Alzheimer's disease progression.
+    </p>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#experience" class="btn btn-outline">View CV</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Experience / CV ────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Experience &amp; Education</p>
+    <h2>Curriculum Vitae</h2>
+
+    <!-- Work Experience -->
+    <div class="cv-subheading">Work Experience</div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">Oct 2023</div>
+          <div>Present</div>
+        </div>
+        <div class="timeline-body">
+          <h3>Research Assistant — Bioinformatician</h3>
+          <div class="timeline-org">UK Dementia Research Institute, Prof. Paul Matthews' group · Imperial College London</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>Lead on project on effects of <strong>TREM2</strong> variant on glial regulation (snRNAseq, DEG, regulons, differential module analyses, biomarker identification) and Alzheimer's disease progression.</li>
+              <li>Lead on similar project investigating an <strong>ABCA7</strong> gene variant.</li>
+              <li>Transcriptomics snRNAseq analysis of post-mortem brain samples.</li>
+              <li>Development of in-house workflows for processing of snATACseq samples.</li>
+              <li>Creation of patient SQL database (NGS + clinical information).</li>
+              <li>HPC support and IT infrastructure maintenance for the group.</li>
+              <li>Organised workshops on in-house Nextflow pipelines.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">Feb 2023</div>
+          <div>Sep 2023</div>
+        </div>
+        <div class="timeline-body">
+          <h3>Bioinformatician</h3>
+          <div class="timeline-org">Genevia Technologies OY · Marie Skłodowska-Curie Scheme</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>Client consultancy — primarily RNAseq and WES analyses.</li>
+              <li>Developed containerized tools (Docker/Django) for clients.</li>
+              <li>Built in-house pipeline for routine bulk RNAseq processing.</li>
+              <li>Developed pipeline for cancer cell line WES: QC, genotyping, variant calling, CNV analysis.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">2021</div>
+          <div>2022</div>
+        </div>
+        <div class="timeline-body">
+          <h3>Research Assistant — Genomic Epidemiology Group</h3>
+          <div class="timeline-org">Frank Aarestrup's group · Danish Technical University (DTU), Copenhagen</div>
+          <div class="timeline-desc">
+            <ul>
+              <li>Single-cell metagenomics project on dynamics of antimicrobial resistance genes at species level (with publication).</li>
+              <li>Built workflow for Nanopore long-read sequencing of bacterial single isolates.</li>
+              <li>Routine processing of 100+ metagenomic samples for global AMR tracking.</li>
+              <li>Supervised MSc students in Sanger sequencing and metagenomic WGS projects.</li>
+              <li>Represented the lab at multiple international conferences.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">Feb 2021</div>
+          <div>May 2021</div>
+        </div>
+        <div class="timeline-body">
+          <h3>Bioinformatics Intern</h3>
+          <div class="timeline-org">Wageningen University &amp; Research (WUR)</div>
+          <div class="timeline-desc">
+            Applied deep learning methods for protein function prediction.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">2020</div>
+          <div></div>
+        </div>
+        <div class="timeline-body">
+          <h3>Bioinformatics Intern</h3>
+          <div class="timeline-org">Laurent Falquet's Group · SIB Swiss Institute of Bioinformatics</div>
+          <div class="timeline-desc">
+            Applied machine learning models to clinical prediction tasks.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Education -->
+    <div class="cv-subheading">Education</div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">2019</div>
+          <div>2021</div>
+        </div>
+        <div class="timeline-body">
+          <h3>M.Sc. Bioinformatics and Systems Biology</h3>
+          <div class="timeline-org">Universiteit van Amsterdam &amp; Vrije Universiteit Amsterdam</div>
+          <div class="timeline-desc">Completed two research internships (SIB and WUR).</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">2015</div>
+          <div>2019</div>
+        </div>
+        <div class="timeline-body">
+          <h3>B.Sc. Pure and Applied Mathematics</h3>
+          <div class="timeline-org">Concordia University, Montréal</div>
+          <div class="timeline-desc">Elective courses in programming and economics. Tutored high school and first-year university students.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">
+          <div class="year">Baccalauréat</div>
+          <div></div>
+        </div>
+        <div class="timeline-body">
+          <h3>French Baccalaureate</h3>
+          <div class="timeline-org">Lycée Notre Dame de Toutes Aides, Nantes, France</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="cv-subheading">Technical Skills</div>
+    <div class="skills-grid">
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">R</span>
+      <span class="skill-tag">Bash</span>
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">Git</span>
+      <span class="skill-tag">Docker</span>
+      <span class="skill-tag">Django</span>
+      <span class="skill-tag">Snakemake</span>
+      <span class="skill-tag">Nextflow</span>
+      <span class="skill-tag">Cromwell</span>
+      <span class="skill-tag">HPC / Slurm / PBS</span>
+      <span class="skill-tag">pandas</span>
+      <span class="skill-tag">scikit-learn</span>
+      <span class="skill-tag">TensorFlow</span>
+      <span class="skill-tag">PyTorch</span>
+      <span class="skill-tag">Seurat</span>
+      <span class="skill-tag">Monocle</span>
+      <span class="skill-tag">snRNAseq</span>
+      <span class="skill-tag">snATACseq</span>
+      <span class="skill-tag">Metagenomics WGS</span>
+      <span class="skill-tag">WES</span>
+      <span class="skill-tag">Nanopore</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Conferences ────────────────────────────────── -->
+<section id="conferences">
+  <div class="container">
+    <p class="section-label">Scientific Communication</p>
+    <h2>Conferences &amp; Talks</h2>
+
+    <div class="conf-list">
+
+      <div class="conf-item">
+        <div class="conf-dot"></div>
+        <div>
+          <div class="conf-loc">UKDRI Connectome Symposium · Harrogate, UK</div>
+          <div class="conf-title">Effects of TREM2 Variant on the Regulation of Glia</div>
+          <div class="conf-desc">Poster presentation on glial dysregulation and Alzheimer's disease.</div>
+        </div>
+      </div>
+
+      <div class="conf-item">
+        <div class="conf-dot"></div>
+        <div>
+          <div class="conf-loc">VEO Symposium · Den Haag, Netherlands</div>
+          <div class="conf-title">Panel Lead — Bioinformatics in AMR Research</div>
+          <div class="conf-desc">Led the Early Career Researchers panel on bioinformatics approaches to antimicrobial resistance.</div>
+        </div>
+      </div>
+
+      <div class="conf-item">
+        <div class="conf-dot"></div>
+        <div>
+          <div class="conf-loc">ASM Next Generation Sequencing Conference · Baltimore, US</div>
+          <div class="conf-title">Single-Cell Metagenomics for AMR Tracking</div>
+          <div class="conf-desc">Poster presentation on the single-cell metagenomics AMR project from DTU.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Contact ────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get in touch</p>
+    <h2>Contact</h2>
+    <p class="contact-intro">
+      Open to collaborations, consulting opportunities, and conversations about
+      bioinformatics, single-cell genomics, or dementia research.
+    </p>
+
+    <div class="contact-links">
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/baptiste-avot" target="_blank" rel="noopener" class="contact-link">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-label">LinkedIn</div>
+          <div class="link-value">linkedin.com/in/baptiste-avot</div>
+        </div>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/baptisteavot-ukdri" target="_blank" rel="noopener" class="contact-link">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-label">GitHub</div>
+          <div class="link-value">github.com/baptisteavot-ukdri</div>
+        </div>
+      </a>
+
+      <!-- Google Scholar -->
+      <a href="https://scholar.google.com/citations?user=h878R24AAAAJ&hl=en" target="_blank" rel="noopener" class="contact-link">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="link-label">Google Scholar</div>
+          <div class="link-value">View publications</div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Languages -->
+    <div class="cv-subheading" style="margin-top:2.5rem;">Languages</div>
+    <div class="lang-strip">
+      <span class="lang-tag native">French — Native</span>
+      <span class="lang-tag native">English — Bilingual</span>
+      <span class="lang-tag">Italian — Conversational</span>
+      <span class="lang-tag">Dutch — Basic</span>
+      <span class="lang-tag">Spanish — Basic</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────── -->
+<footer>
+  <p>© 2026 <span>Baptiste Avot</span> · Bioinformatician / Data Analyst · Imperial College London</p>
+</footer>
+
+</body>
+</html>
